@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+label {
+  position: relative;
+  width: 480px;
+  height: 180px;
+  display: block;
+  background: url("/image/LightMode.gif");
+  background-size: cover;
+  background-position: center;
+  border: 10px rgba(198, 247, 253, 0.3);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: 1s ease;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+}
+label::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background: #f2f2f2;
+  border: 10px solid rgba(198, 247, 253, 0.3);
+  border-radius: 50%;
+  top: 25px;
+  left: 30px;
+  transition: 0.8 ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+label::before {
+  content: "";
+  position: absolute;
+  top: 110px;
+  right: 110px;
+  border: 10px solid rgba(198, 247, 253, 0.3);
+  border-radius: 50%;
+  top: 15px;
+  left: 20px;
+  transition: 0.8s ease;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.18);
+}
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  background: rgba(126, 213, 225);
+  z-index: -1;
+  transition: all 1s ease;
+}
+input:checked ~ label::after {
+  left: 430px;
+  transform: translateX(-100%);
+  background: rgba(79, 123, 170);
+}
+input:checked ~ label::before {
+  left: 440px;
+  border: 10px solid rgba(90, 79, 136, 0.2);
+  transform: translateX(-100%);
+}
+input:checked ~ label {
+  background: url("/image/DarkMode1.gif");
+  background-size: cover;
+  background-position: center;
+  border: 10px rgba(90, 79, 136, 0.2);
+}
+input:checked ~ .background {
+  background: rgba(13, 41, 67);
+}
+input {
+  display: none;
+}
